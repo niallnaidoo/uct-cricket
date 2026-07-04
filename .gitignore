@@ -1,0 +1,13 @@
+# OS / tooling
+.DS_Store
+.claude/
+.netlify/
+
+# Source & unused assets — the site only uses Logo/uct-logo.png and Photos/web/*
+Logo/default-article.jpg
+Logo/README.txt
+Photos/README.txt
+Photos/462A*.jpg
+Photos/DPRs*
+Photos/DW_*
+Photos/*.mp4

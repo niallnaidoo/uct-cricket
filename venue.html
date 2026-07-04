@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCT Cricket Club — Venue</title>
+  <meta name="description" content="The UCT Oval in Rondebosch — home ground of the UCT Cricket Club.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><img src="Logo/uct-logo.png" alt="UCT Cricket" class="brand-logo" onerror="this.remove()"><span class="brand-abbr">UCT</span></span>
+        <span class="brand-text">
+          <span class="brand-name">UCT Cricket</span><br>
+          <span class="brand-sub">Est. 1829</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="management.html">Management</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="partnerships.html">Partnerships</a></li>
+          <li><a href="venue.html" class="active">Venue</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="alumni.html">Alumni</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="live.html" class="nav-live"><span class="live-dot"></span>Live</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Our Home Ground</span>
+      <h1>The UCT Oval</h1>
+      <p>Set against the slopes of Devil's Peak in Rondebosch, the UCT Oval is one of the most picturesque cricket grounds in South Africa.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container venue-split">
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">The Ground</span>
+          <h2>A Ground Like No Other</h2>
+          <p>Home to UCT Cricket for generations, the Oval hosts league cricket, varsity fixtures and club events throughout the season.</p>
+        </div>
+        <p style="color:var(--muted); margin-bottom:16px;">Ground description and playing conditions will be added here. The facts below are placeholders to be confirmed. The Oval and its facilities are also available for hire — use the booking form below to enquire.</p>
+        <div class="venue-facts">
+          <div class="fact"><div class="fact-label">Location</div><div class="fact-value">Upper Campus, Rondebosch</div></div>
+          <div class="fact"><div class="fact-label">Surface</div><div class="fact-value">Turf Wickets</div></div>
+          <div class="fact"><div class="fact-label">Practice Nets</div><div class="fact-value">Turf &amp; Astro Nets</div></div>
+          <div class="fact"><div class="fact-label">Facilities</div><div class="fact-value">Clubhouse &amp; Change Rooms</div></div>
+        </div>
+        <a href="#book" class="btn btn-primary" style="margin-top:24px;">Enquire About Hire</a>
+      </div>
+      <div class="img-placeholder wide fade-up">Main Ground Photo<br>Coming Soon</div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Gallery</span>
+        <h2>Around the Oval</h2>
+      </div>
+      <div class="card-grid">
+        <div class="img-placeholder fade-up">Ground Photo 1</div>
+        <div class="img-placeholder fade-up">Ground Photo 2</div>
+        <div class="img-placeholder fade-up">Ground Photo 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VENUE HIRE / BOOKING FORM ============ -->
+  <section id="book">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Venue Hire</span>
+        <h2>Book the Venue</h2>
+        <p>Hire the UCT Oval, practice nets or clubhouse for matches, practices, functions and events. Complete the form below and our venue team will get back to you to confirm availability and rates.</p>
+      </div>
+
+      <form class="booking-form" id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bf-name">Full name <span class="req">*</span></label>
+            <input type="text" id="bf-name" name="name" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="bf-org">Organisation <span class="opt">(optional)</span></label>
+            <input type="text" id="bf-org" name="organisation" placeholder="Company, school or club">
+          </div>
+          <div class="field">
+            <label for="bf-email">Email <span class="req">*</span></label>
+            <input type="email" id="bf-email" name="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="bf-phone">Phone <span class="req">*</span></label>
+            <input type="tel" id="bf-phone" name="phone" required placeholder="+27 ...">
+          </div>
+          <div class="field">
+            <label for="bf-facility">Facility <span class="req">*</span></label>
+            <select id="bf-facility" name="facility" required>
+              <option value="" disabled selected>Select a facility</option>
+              <option>The UCT Oval (main ground)</option>
+              <option>Practice Nets (turf)</option>
+              <option>Practice Nets (astro)</option>
+              <option>Clubhouse / Function Venue</option>
+              <option>Whole ground &amp; facilities</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bf-type">Type of booking <span class="req">*</span></label>
+            <select id="bf-type" name="type" required>
+              <option value="" disabled selected>Select booking type</option>
+              <option>Match / fixture</option>
+              <option>Practice / training</option>
+              <option>Tournament / multi-day</option>
+              <option>Function / event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bf-date">Preferred date <span class="req">*</span></label>
+            <input type="date" id="bf-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="bf-people">Expected attendance <span class="opt">(optional)</span></label>
+            <input type="number" id="bf-people" name="people" min="1" placeholder="Approx. number of people">
+          </div>
+          <div class="field">
+            <label for="bf-start">Start time <span class="opt">(optional)</span></label>
+            <input type="time" id="bf-start" name="start">
+          </div>
+          <div class="field">
+            <label for="bf-end">End time <span class="opt">(optional)</span></label>
+            <input type="time" id="bf-end" name="end">
+          </div>
+          <div class="field field-full">
+            <label for="bf-notes">Additional requirements <span class="opt">(optional)</span></label>
+            <textarea id="bf-notes" name="notes" rows="4" placeholder="Catering, equipment, recurring dates, or anything else we should know."></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <p class="form-note">Submitting opens your email app with the details pre-filled, addressed to the club. No payment is taken online — this is an enquiry only.</p>
+          <button type="submit" class="btn btn-primary">Request Booking</button>
+        </div>
+        <p class="form-status" id="bookingStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container venue-split">
+      <div class="img-placeholder wide fade-up">Map Embed<br>(Google Maps)</div>
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">Match Day</span>
+          <h2>Getting Here</h2>
+        </div>
+        <p style="color:var(--muted); margin-bottom:20px;">Directions, parking and public transport details will be added here — including access via the UCT shuttle and Main Road, Rondebosch.</p>
+        <a href="https://maps.google.com/?q=UCT+Cricket+Oval+Rondebosch" target="_blank" rel="noopener" class="btn btn-outline">Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-mark"><img src="Logo/uct-logo.png" alt="UCT Cricket" class="brand-logo" onerror="this.remove()"><span class="brand-abbr">UCT</span></span>
+            <span class="brand-text">
+              <span class="brand-name">UCT Cricket</span><br>
+              <span class="brand-sub">University of Cape Town</span>
+            </span>
+          </a>
+          <p class="footer-about">The official home of the University of Cape Town Cricket Club — The UCT Oval, Rondebosch, Cape Town.</p>
+        </div>
+        <div>
+          <h4>Club</h4>
+          <ul>
+            <li><a href="index.html">Fixtures</a></li>
+            <li><a href="management.html">Management</a></li>
+            <li><a href="players.html">Players</a></li>
+            <li><a href="venue.html">Venue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>More</h4>
+          <ul>
+            <li><a href="history.html">History</a></li>
+            <li><a href="alumni.html">Alumni</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="partnerships.html">Partnerships</a></li>
+            <li><a href="live.html">Live</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:cricket@uct.ac.za">Email Us</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 UCT Cricket Club. All rights reserved.</span>
+        <span>University of Cape Town &middot; Rondebosch &middot; Cape Town</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
