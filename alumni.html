@@ -48,55 +48,35 @@
     </div>
   </section>
 
+  <!-- ============ DEMO BANNER ============ -->
+  <div class="demo-banner" id="demoBanner" hidden>
+    <div class="container">
+      <strong>Demo mode</strong> — showing fake profiles stored in this browser only.
+      <a href="alumni.html">Exit demo</a>
+    </div>
+  </div>
+
+  <!-- ============ REGISTER BANNER ============ -->
+  <div class="container register-banner-wrap">
+    <div class="register-banner">
+      <div>
+        <h2>Are You a Former UCT Cricketer?</h2>
+        <p>Add your profile to the alumni register — it takes about three minutes. Share your seasons, your role in the team and what you're doing now, and we'll keep you in the loop with the monthly newsletter.</p>
+      </div>
+      <a href="alumni-register.html" class="btn btn-primary btn-lg">Add Your Profile</a>
+    </div>
+  </div>
+
+  <!-- ============ ALUMNI DIRECTORY ============ -->
   <section>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Notable Alumni</span>
-        <h2>Where Are They Now</h2>
-        <p>Profiles of former UCT cricketers — including those who went on to provincial and international cricket — will be featured here.</p>
+        <span class="eyebrow">The Register</span>
+        <h2>Where Are They Now <span class="count-pill" id="alumniCount"></span></h2>
+        <p>Former UCT cricketers who have added their profile to the register. Profiles appear here once approved by the club.</p>
       </div>
-      <div class="card-grid four">
-        <article class="person-card fade-up">
-          <div class="person-photo">
-            <span class="photo-placeholder">Photo<br>Coming Soon</span>
-          </div>
-          <div class="person-body">
-            <div class="role">Alumnus &middot; Years TBC</div>
-            <h3>Name TBC</h3>
-      <p>Playing career and achievements to be added.</p>
-          </div>
-        </article>
-        <article class="person-card fade-up">
-          <div class="person-photo">
-            <span class="photo-placeholder">Photo<br>Coming Soon</span>
-          </div>
-          <div class="person-body">
-            <div class="role">Alumnus &middot; Years TBC</div>
-            <h3>Name TBC</h3>
-      <p>Playing career and achievements to be added.</p>
-          </div>
-        </article>
-        <article class="person-card fade-up">
-          <div class="person-photo">
-            <span class="photo-placeholder">Photo<br>Coming Soon</span>
-          </div>
-          <div class="person-body">
-            <div class="role">Alumnus &middot; Years TBC</div>
-            <h3>Name TBC</h3>
-      <p>Playing career and achievements to be added.</p>
-          </div>
-        </article>
-        <article class="person-card fade-up">
-          <div class="person-photo">
-            <span class="photo-placeholder">Photo<br>Coming Soon</span>
-          </div>
-          <div class="person-body">
-            <div class="role">Alumnus &middot; Years TBC</div>
-            <h3>Name TBC</h3>
-      <p>Playing career and achievements to be added.</p>
-          </div>
-        </article>
-      </div>
+      <div class="admin-empty" id="alumniState">Loading alumni…</div>
+      <div class="card-grid four" id="alumniGrid"></div>
     </div>
   </section>
 
@@ -118,11 +98,11 @@
           <h3>Support the Club</h3>
           <p>Sponsorship, mentorship and donation opportunities that directly fund student cricket.</p>
         </div>
-        <div class="info-card fade-up">
+        <a href="alumni-register.html" class="info-card fade-up">
           <span class="num">03</span>
           <h3>Update Your Details</h3>
-          <p>Moved cities or changed email? Let us know so you never miss a reunion invite.</p>
-        </div>
+          <p>Moved cities or changed email? Add or update your profile so you never miss a reunion invite.</p>
+        </a>
       </div>
     </div>
   </section>
@@ -130,8 +110,8 @@
   <section class="cta-band">
     <div class="container">
       <h2>Join the Alumni Network</h2>
-      <p>Send us your name, years at the club and current contact details — we'll keep you in the loop.</p>
-      <a href="mailto:cricket@uct.ac.za?subject=UCT%20Cricket%20Alumni" class="btn btn-light">Register as Alumni</a>
+      <p>Add your profile to the register — your seasons, your role in the team and what you're doing now. We'll keep you in the loop with reunions and the monthly newsletter.</p>
+      <a href="alumni-register.html" class="btn btn-light">Add Your Profile</a>
     </div>
   </section>
 
@@ -185,5 +165,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script type="module" src="alumni-directory.js"></script>
 </body>
 </html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Alumni Admin — UCT Cricket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+  <!-- ============ ADMIN BAR ============ -->
+  <header class="admin-bar">
+    <div class="container admin-bar-inner">
+      <div class="admin-brand">
+        <span class="brand-mark"><img src="Logo/uct-logo.png" alt="" class="brand-logo" onerror="this.remove()"><span class="brand-abbr">UCT</span></span>
+        <div>
+          <strong>Alumni Admin</strong>
+          <span>UCT Cricket Club</span>
+        </div>
+      </div>
+      <div class="admin-bar-actions" id="adminActions" hidden>
+        <span class="admin-user" id="adminUser"></span>
+        <button class="btn btn-outline btn-sm" id="refreshBtn">Refresh</button>
+        <button class="btn btn-outline btn-sm" id="exportBtn">Export CSV</button>
+        <button class="btn btn-outline btn-sm danger" id="resetDemoBtn" hidden>Reset demo data</button>
+        <button class="btn btn-primary btn-sm" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ DEMO BANNER ============ -->
+  <div class="demo-banner" id="demoBanner" hidden>
+    <div class="container">
+      <strong>Demo mode</strong> — nothing here is real. Data is stored only in this browser, no Supabase needed.
+      Sign in with <strong>any email and any password (4+ characters)</strong>.
+      <a href="admin.html">Exit demo</a>
+    </div>
+  </div>
+
+  <!-- ============ CONFIG WARNING ============ -->
+  <div class="container" style="padding-top:40px;">
+    <div id="configWarning" class="notice notice-warn" hidden>
+      <strong>Not connected yet.</strong> Add your Supabase project details to <code>supabase-config.js</code> first —
+      see <code>SETUP-ALUMNI.md</code>.
+      <br><br>
+      Want to review how the whole system works first?
+      <a href="admin.html?demo=1"><strong>Open the admin in demo mode →</strong></a>
+      (no account needed — it runs entirely in your browser).
+    </div>
+  </div>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="loginView" hidden>
+    <div class="container">
+      <form class="login-card" id="loginForm">
+        <h1>Sign In</h1>
+        <p class="modal-sub">This page is for the UCT Cricket committee. Alumni submissions are private.</p>
+        <div class="field">
+          <label for="lg-email">Email</label>
+          <input id="lg-email" type="email" required autocomplete="username" placeholder="you@uct.ac.za">
+        </div>
+        <div class="field" style="margin-top:14px;">
+          <label for="lg-pass">Password</label>
+          <input id="lg-pass" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px;" id="loginBtn">Sign In</button>
+        <div class="form-status" id="loginStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashView" hidden>
+    <div class="container">
+
+      <!-- Stats -->
+      <div class="admin-stats" id="adminStats">
+        <div class="admin-stat"><div class="val" id="statTotal">—</div><div class="lbl">Total</div></div>
+        <div class="admin-stat"><div class="val" id="statPending">—</div><div class="lbl">Pending</div></div>
+        <div class="admin-stat"><div class="val" id="statApproved">—</div><div class="lbl">Approved</div></div>
+        <div class="admin-stat"><div class="val" id="statNewsletter">—</div><div class="lbl">Newsletter Opt-ins</div></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="admin-toolbar">
+        <div class="pill-tabs" id="statusTabs" style="margin-bottom:0;">
+          <button class="pill-tab active" data-status="pending">Pending</button>
+          <button class="pill-tab" data-status="approved">Approved</button>
+          <button class="pill-tab" data-status="rejected">Rejected</button>
+          <button class="pill-tab" data-status="all">All</button>
+        </div>
+        <input type="search" id="searchInput" class="admin-search" placeholder="Search name, email, season…">
+      </div>
+
+      <div class="notice notice-info" id="demoHint" hidden>
+        <strong>How to review this:</strong> open the
+        <a href="alumni-register.html?demo=1" target="_blank">register form</a>, submit a profile, then come back and
+        hit <strong>Refresh</strong>. It'll appear below as <em>pending</em>. Click <strong>Approve</strong>, then open the
+        <a href="alumni.html?demo=1" target="_blank">alumni page</a> — it's now live there.
+      </div>
+
+      <div id="listStatus" class="admin-empty">Loading…</div>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </section>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="modal-overlay" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="modal-close lightbox-close" data-close-lightbox aria-label="Close">&times;</button>
+      <img id="lightboxImg" alt="">
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
