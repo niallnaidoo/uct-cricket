@@ -224,6 +224,10 @@ section.tight { padding: 56px 0; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  background: var(--muted);
+}
+/* Only pulses red when a match is actually live (add class="live-dot live") */
+.live-dot.live {
   background: var(--live);
   animation: pulse 1.6s ease-in-out infinite;
 }
@@ -812,9 +816,9 @@ section.tight { padding: 56px 0; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(224,72,62,0.12);
-  border: 1px solid rgba(224,72,62,0.35);
-  color: var(--live);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
@@ -824,6 +828,13 @@ section.tight { padding: 56px 0; }
   border-radius: 100px;
   margin-bottom: 20px;
 }
+/* Red styling only when a match is live (add class="live-banner live") */
+.live-banner.live { background: rgba(224,72,62,0.12); border-color: rgba(224,72,62,0.35); color: var(--live); }
+
+/* Venue map embed */
+.venue-map { width: 100%; min-height: 420px; border: 0; border-radius: var(--radius); display: block; }
+/* Sponsor / partner call-to-action */
+.partner-cta { text-align: center; }
 .stream-frame {
   aspect-ratio: 16 / 9;
   width: 100%;
