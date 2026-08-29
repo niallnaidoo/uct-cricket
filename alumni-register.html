@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCT Cricket Club — Join the Alumni Register</title>
+  <meta name="description" content="Add your profile to the UCT Cricket Club alumni register.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><img src="Logo/uct-logo.png" alt="UCT Cricket" class="brand-logo" onerror="this.remove()"><span class="brand-abbr">UCT</span></span>
+        <span class="brand-text">
+          <span class="brand-name">UCT Cricket</span><br>
+          <span class="brand-sub">Est. 1874</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="management.html">Management</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="partnerships.html">Partnerships</a></li>
+          <li><a href="venue.html">Venue</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="alumni.html" class="active">Alumni</a></li>
+          <li><a href="live.html" class="nav-live"><span class="live-dot"></span>Match Hub</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Once a UCT Cricketer, Always a UCT Cricketer</span>
+      <h1>Join the Alumni Register</h1>
+      <p>Add your profile to the UCT Cricket alumni network. It takes about three minutes — your profile appears on the alumni page once the club has approved it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <!-- Demo banner -->
+      <div class="notice notice-info" id="demoBanner" hidden>
+        <strong>Demo mode</strong> — this submission is fake and stays in your browser only.
+        After submitting, review it in the <a href="admin.html?demo=1"><strong>admin dashboard</strong></a>.
+        <a href="alumni-register.html">Exit demo</a>
+      </div>
+
+      <!-- Shown if supabase-config.js has not been filled in yet -->
+      <div id="configWarning" class="notice notice-warn" hidden>
+        <strong>The register isn't connected yet.</strong>
+        The club still needs to add its Supabase details to <code>supabase-config.js</code>.
+        In the meantime, please email <a href="mailto:cricket@uct.ac.za">cricket@uct.ac.za</a>.
+        <br><br>
+        <em>Committee:</em> want to review the flow before setting up Supabase?
+        <a href="alumni-register.html?demo=1"><strong>Try it in demo mode →</strong></a>
+      </div>
+
+      <!-- Success panel -->
+      <div id="successPanel" class="notice notice-ok" hidden>
+        <h3>Thank you — you're on the list.</h3>
+        <p>Your profile has been sent to the club for approval. Once it's approved it will appear on the
+           <a href="alumni.html" id="successAlumniLink">alumni page</a>. We'll add you to the monthly newsletter if you opted in.</p>
+        <p style="margin-top:14px;"><a href="alumni.html" class="btn btn-primary" id="successAlumniBtn">Back to Alumni</a></p>
+      </div>
+
+      <form class="booking-form" id="alumniForm" novalidate>
+
+        <!-- ===== ABOUT YOU ===== -->
+        <h3 class="form-section-title">About You</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="af-first">First name <span class="req">*</span></label>
+            <input id="af-first" name="first_name" type="text" required autocomplete="given-name" placeholder="e.g. Thabo">
+          </div>
+          <div class="field">
+            <label for="af-surname">Surname <span class="req">*</span></label>
+            <input id="af-surname" name="surname" type="text" required autocomplete="family-name" placeholder="e.g. Mokoena">
+          </div>
+          <div class="field">
+            <label for="af-email">Email address <span class="req">*</span></label>
+            <input id="af-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+            <p class="field-hint">Used for the monthly newsletter and reunion invites. Never published on the site.</p>
+          </div>
+          <div class="field">
+            <label for="af-student">Student number <span class="opt">(optional)</span></label>
+            <input id="af-student" name="student_number" type="text" placeholder="e.g. MKNTHB001">
+            <p class="field-hint">Only used to verify your record. Leave blank if you can't remember. Never published.</p>
+          </div>
+        </div>
+
+        <!-- ===== YOUR CRICKET ===== -->
+        <h3 class="form-section-title">Your Cricket</h3>
+
+        <div class="field field-full">
+          <label>What was your role in the team? <span class="opt">(tick all that apply)</span></label>
+          <div class="check-grid" id="af-roles">
+            <label class="check-chip"><input type="checkbox" name="roles" value="Batsman"><span>Batsman</span></label>
+            <label class="check-chip"><input type="checkbox" name="roles" value="Bowler"><span>Bowler</span></label>
+            <label class="check-chip"><input type="checkbox" name="roles" value="Wicket keeper"><span>Wicket keeper</span></label>
+            <label class="check-chip"><input type="checkbox" name="roles" value="All-rounder"><span>All-rounder</span></label>
+          </div>
+        </div>
+
+        <div class="field field-full" style="margin-top:20px;">
+          <label>Which teams did you represent? <span class="opt">(tick all that apply)</span></label>
+          <div class="check-grid" id="af-teams">
+            <label class="check-chip"><input type="checkbox" name="teams" value="Men's 1st XI"><span>Men's 1st XI</span></label>
+            <label class="check-chip"><input type="checkbox" name="teams" value="Men's 2nd XI"><span>Men's 2nd XI</span></label>
+            <label class="check-chip"><input type="checkbox" name="teams" value="Men's 3rd XI"><span>Men's 3rd XI</span></label>
+            <label class="check-chip"><input type="checkbox" name="teams" value="Women's 1st XI"><span>Women's 1st XI</span></label>
+            <label class="check-chip"><input type="checkbox" name="teams" value="U20"><span>U20</span></label>
+            <label class="check-chip"><input type="checkbox" name="teams" value="Feeder Squad"><span>Feeder Squad</span></label>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:20px;">
+          <div class="field">
+            <label>Did you represent the first team? <span class="req">*</span></label>
+            <div class="radio-row">
+              <label><input type="radio" name="first_team" value="yes" required> Yes</label>
+              <label><input type="radio" name="first_team" value="no"> No</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Were you on the cricket committee? <span class="req">*</span></label>
+            <div class="radio-row">
+              <label><input type="radio" name="committee" value="yes" required> Yes</label>
+              <label><input type="radio" name="committee" value="no"> No</label>
+            </div>
+          </div>
+
+          <div class="field field-full conditional" id="af-committee-role-wrap">
+            <label for="af-committee-role">What was your committee role?</label>
+            <input id="af-committee-role" name="committee_role" type="text" placeholder="e.g. Club Captain, Treasurer, Fixtures Secretary">
+          </div>
+
+          <div class="field">
+            <label for="af-from">Seasons at UCT — from <span class="req">*</span></label>
+            <select id="af-from" name="season_from" required></select>
+          </div>
+          <div class="field">
+            <label for="af-to">Seasons at UCT — to <span class="req">*</span></label>
+            <select id="af-to" name="season_to" required></select>
+          </div>
+        </div>
+
+        <!-- ===== LIFE AFTER UCT ===== -->
+        <h3 class="form-section-title">Life at &amp; After UCT</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="af-study">What did you study at UCT?</label>
+            <input id="af-study" name="study" type="text" placeholder="e.g. BCom Finance">
+          </div>
+          <div class="field">
+            <label for="af-grad">Graduation year <span class="opt">(optional)</span></label>
+            <select id="af-grad" name="grad_year"></select>
+          </div>
+          <div class="field">
+            <label for="af-role">What are you doing now?</label>
+            <input id="af-role" name="current_role" type="text" placeholder="e.g. Investment Analyst">
+          </div>
+          <div class="field">
+            <label for="af-company">Company / organisation <span class="opt">(optional)</span></label>
+            <input id="af-company" name="current_company" type="text" placeholder="e.g. Allan Gray">
+          </div>
+          <div class="field field-full">
+            <label for="af-linkedin">LinkedIn profile <span class="opt">(optional)</span></label>
+            <input id="af-linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/...">
+          </div>
+          <div class="field field-full">
+            <label for="af-memory">Favourite memory of UCT Cricket <span class="opt">(optional)</span></label>
+            <textarea id="af-memory" name="memory" maxlength="500" placeholder="A match, a tour, a teammate — anything you'd like on your profile."></textarea>
+            <p class="field-hint"><span id="af-memory-count">0</span>/500 characters</p>
+          </div>
+        </div>
+
+        <!-- ===== PHOTOS ===== -->
+        <h3 class="form-section-title">Photos</h3>
+
+        <div class="field field-full">
+          <label for="af-profile">Profile picture <span class="opt">(1 image)</span></label>
+          <label class="dropzone" for="af-profile" id="af-profile-zone">
+            <input id="af-profile" type="file" accept="image/*" hidden>
+            <span class="dz-icon">＋</span>
+            <span class="dz-text"><strong>Choose a photo</strong> or drag it here</span>
+            <span class="dz-hint">JPG or PNG. Large photos are automatically resized — upload straight from your phone.</span>
+          </label>
+          <div class="thumb-grid" id="af-profile-preview"></div>
+        </div>
+
+        <div class="field field-full" style="margin-top:24px;">
+          <label for="af-season">Pictures from your seasons <span class="opt">(up to 10 images)</span></label>
+          <label class="dropzone" for="af-season" id="af-season-zone">
+            <input id="af-season" type="file" accept="image/*" multiple hidden>
+            <span class="dz-icon">＋</span>
+            <span class="dz-text"><strong>Choose photos</strong> or drag them here</span>
+            <span class="dz-hint">Up to 10 images. Team photos, tours, trophies — anything from your time at the club.</span>
+          </label>
+          <div class="thumb-grid" id="af-season-preview"></div>
+        </div>
+
+        <!-- ===== CONSENT ===== -->
+        <h3 class="form-section-title">Permissions</h3>
+        <div class="field field-full">
+          <label class="check-line">
+            <input type="checkbox" id="af-publish" name="publish_consent">
+            <span>I'm happy for my name, cricket details, photo and current role to appear on the public UCT Cricket alumni page.</span>
+          </label>
+          <label class="check-line">
+            <input type="checkbox" id="af-newsletter" name="newsletter_consent" checked>
+            <span>Add me to the monthly UCT Cricket newsletter.</span>
+          </label>
+          <p class="field-hint" style="margin-top:12px;">
+            Your email and student number are never published. You can ask the club to update or remove your
+            profile at any time by emailing <a href="mailto:cricket@uct.ac.za">cricket@uct.ac.za</a>.
+          </p>
+        </div>
+
+        <!-- ===== SUBMIT ===== -->
+        <div class="upload-progress" id="af-progress" hidden>
+          <div class="upload-bar"><span id="af-bar"></span></div>
+          <p class="field-hint" id="af-progress-text">Uploading…</p>
+        </div>
+
+        <div class="form-footer">
+          <p class="form-note">Your profile is reviewed by the club before it appears on the site. Fields marked * are required.</p>
+          <button type="submit" class="btn btn-primary" id="af-submit">Submit My Profile</button>
+        </div>
+        <div class="form-status" id="af-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-mark"><img src="Logo/uct-logo.png" alt="UCT Cricket" class="brand-logo" onerror="this.remove()"><span class="brand-abbr">UCT</span></span>
+            <span class="brand-text">
+              <span class="brand-name">UCT Cricket</span><br>
+              <span class="brand-sub">University of Cape Town</span>
+            </span>
+          </a>
+          <p class="footer-about">The official home of the University of Cape Town Cricket Club — The UCT Oval, Rondebosch, Cape Town.</p>
+        </div>
+        <div>
+          <h4>Club</h4>
+          <ul>
+            <li><a href="index.html">Fixtures</a></li>
+            <li><a href="management.html">Management</a></li>
+            <li><a href="players.html">Players</a></li>
+            <li><a href="venue.html">Venue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>More</h4>
+          <ul>
+            <li><a href="history.html">History</a></li>
+            <li><a href="alumni.html">Alumni</a></li>
+            <li><a href="partnerships.html">Partnerships</a></li>
+            <li><a href="live.html">Match Hub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:cricket@uct.ac.za">Email Us</a></li>
+            <li><a href="https://instagram.com/uctcricket_club" target="_blank" rel="noopener">Instagram &mdash; Men's</a></li>
+            <li><a href="https://instagram.com/uctcricket_ladies" target="_blank" rel="noopener">Instagram &mdash; Ladies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 UCT Cricket Club. All rights reserved.</span>
+        <span>University of Cape Town &middot; Rondebosch &middot; Cape Town</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module" src="alumni-register.js"></script>
+</body>
+</html>
