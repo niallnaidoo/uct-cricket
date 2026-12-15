@@ -203,7 +203,7 @@ if (nav) {
 // ------------------------------------------------------------
 // Diagonal stripe accents in the hero bands
 // ------------------------------------------------------------
-document.querySelectorAll('.hero, .page-hero').forEach((h) => {
+document.querySelectorAll('.hero, .page-hero, .matchhub-cta, .register-banner, .cta-band').forEach((h) => {
   const st = document.createElement('div');
   st.className = 'stripes';
   st.setAttribute('aria-hidden', 'true');
@@ -375,6 +375,142 @@ if (footBrand) {
   footBrand.appendChild(so);
 }
 
+
+// ------------------------------------------------------------
+// In-page section menu: built from <section data-subnav="Label" id>,
+// sticks under the header and highlights the section you're in.
+// ------------------------------------------------------------
+const subSecs = [...document.querySelectorAll('section[data-subnav][id]')];
+const pageHeroEl = document.querySelector('.page-hero');
+if (subSecs.length > 1 && pageHeroEl) {
+  const sub = document.createElement('nav');
+  sub.className = 'subnav';
+  sub.setAttribute('aria-label', 'On this page');
+  const inner = document.createElement('div');
+  inner.className = 'container subnav-inner';
+  const links = subSecs.map((sec) => {
+    const a = document.createElement('a');
+    a.href = '#' + sec.id;
+    a.textContent = sec.dataset.subnav;
+    inner.appendChild(a);
+    return a;
+  });
+  sub.appendChild(inner);
+  pageHeroEl.after(sub);
+
+  const setOn = (id) => links.forEach((a) => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('on', on);
+    if (on) {
+      a.setAttribute('aria-current', 'true');
+      // keep the active pill visible on narrow screens
+      const l = a.offsetLeft - inner.offsetLeft, r = l + a.offsetWidth;
+      if (l < inner.scrollLeft || r > inner.scrollLeft + inner.clientWidth) inner.scrollTo({ left: l - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
+    } else a.removeAttribute('aria-current');
+  });
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setOn(e.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  subSecs.forEach((s) => spy.observe(s));
+}
+
+// ------------------------------------------------------------
+// Lightbox for any [data-lightbox] group of .photo-tile buttons
+// ------------------------------------------------------------
+const lbGroups = [...document.querySelectorAll('[data-lightbox]')];
+if (lbGroups.length) {
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Photo viewer');
+  lb.innerHTML = '<img alt=""><button class="lb-close" aria-label="Close">✕</button><button class="lb-prev" aria-label="Previous photo">←</button><button class="lb-next" aria-label="Next photo">→</button><div class="lb-count" aria-live="polite"></div>';
+  document.body.appendChild(lb);
+  const big = lb.querySelector('img');
+  const count = lb.querySelector('.lb-count');
+  let list = [], idx = 0, opener = null;
+  const show = (i) => {
+    idx = (i + list.length) % list.length;
+    const src = list[idx];
+    big.style.opacity = '0';
+    const img = new Image();
+    img.onload = () => { big.src = src.src; big.alt = src.alt; big.style.opacity = '1'; };
+    img.src = src.src;
+    count.textContent = `${idx + 1} / ${list.length}`;
+  };
+  const open = (group, i, btn) => {
+    list = [...group.querySelectorAll('.photo-tile img')];
+    opener = btn;
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-close').focus();
+  };
+  const close = () => {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
+  };
+  lbGroups.forEach((g) => g.querySelectorAll('.photo-tile').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      if (g.classList.contains('dragging')) return;
+      open(g, i, btn);
+    });
+  }));
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let sx = null;
+  lb.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  lb.addEventListener('pointerup', (e) => {
+    if (sx !== null && Math.abs(e.clientX - sx) > 50) show(idx + (e.clientX < sx ? 1 : -1));
+    sx = null;
+  });
+}
+
+// ------------------------------------------------------------
+// Form progress bar — fills as required fields are completed
+// ------------------------------------------------------------
+['alumniForm', 'bookingForm'].forEach((id) => {
+  const form = document.getElementById(id);
+  if (!form) return;
+  const bar = document.createElement('div');
+  bar.className = 'form-progress';
+  bar.innerHTML = '<span>Progress</span><div class="bar"><span></span></div><b>0%</b>';
+  form.prepend(bar);
+  const fill = bar.querySelector('.bar span');
+  const pct = bar.querySelector('b');
+  const update = () => {
+    const req = [...form.querySelectorAll('[required]')].filter((el) => !el.closest('.conditional:not(.show)'));
+    const names = new Set();
+    let total = 0, done = 0;
+    req.forEach((el) => {
+      if (el.type === 'radio') {
+        if (names.has(el.name)) return;
+        names.add(el.name);
+        total++;
+        if (form.querySelector(`input[name="${el.name}"]:checked`)) done++;
+      } else {
+        total++;
+        if (el.value.trim() && el.checkValidity()) done++;
+      }
+    });
+    const p = total ? done / total : 0;
+    fill.parentElement.style.setProperty('--p', p.toFixed(3));
+    pct.textContent = Math.round(p * 100) + '%';
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  setTimeout(update, 300); // after any selects are filled in by other scripts
+});
+
 // ------------------------------------------------------------
 // Reveal on scroll — tags common blocks automatically and staggers
 // siblings so grids "deal in" one card after another.
@@ -385,7 +521,7 @@ const REVEAL = [
   '.booking-form', '.register-banner', '.matchhub-cta', '.honours-table',
   '.logo-tile', '.img-placeholder', '.venue-map', '.live-banner', '.partner-cta',
   '.cta-band .container', '.notice', '.rail', '.photo-card',
-  '.promo-band .container',
+  '.promo-band .container', '.venue-photo', '.gallery-grid', '.sponsor-slots',
 ].join(',');
 const revealEls = [...document.querySelectorAll(REVEAL)].filter((el) => !el.closest('.modal, .page-hero, .hero'));
 revealEls.forEach((el) => el.classList.add('fade-up'));
