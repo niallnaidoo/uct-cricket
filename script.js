@@ -142,6 +142,239 @@ if (pageHeroInner && page !== 'index.html') {
   pageHeroInner.prepend(crumb);
 }
 
+
+// ------------------------------------------------------------
+// Announcement bar with a rotating ticker (injected on every page)
+// ------------------------------------------------------------
+const announcements = [
+  ['Venue hire', 'Book the UCT Oval, nets or clubhouse for your next event', 'venue.html#book'],
+  ['Alumni', 'Former UCT cricketer? Add your profile to the alumni register', 'alumni-register.html'],
+  ['Match days', 'Live scores and streams on the UCT Match Hub', 'live.html'],
+  ['Join us', 'Students, external players and applicants — register your interest', 'players.html#join'],
+];
+if (nav) {
+  const util = document.createElement('div');
+  util.className = 'utility';
+  const ticker = document.createElement('div');
+  ticker.className = 'ticker';
+  ticker.setAttribute('aria-live', 'off');
+  announcements.forEach(([label, text, href], i) => {
+    const a = document.createElement('a');
+    a.href = href;
+    if (i === 0) a.className = 'on';
+    const b = document.createElement('b');
+    b.textContent = label;
+    const t = document.createElement('span');
+    t.textContent = text;
+    a.append(b, t);
+    if (i !== 0) a.tabIndex = -1;
+    ticker.appendChild(a);
+  });
+  const links = document.createElement('div');
+  links.className = 'utility-links';
+  links.innerHTML = '<a href="index.html#fixtures">Fixtures</a><a href="venue.html#book">Venue hire</a><a href="players.html#join">Join the club</a><a href="https://instagram.com/uctcricket_club" target="_blank" rel="noopener">Instagram</a>';
+  const inner = document.createElement('div');
+  inner.className = 'container utility-inner';
+  inner.append(ticker, links);
+  util.appendChild(inner);
+  nav.before(util);
+
+  const items = [...ticker.children];
+  let cur = 0, paused = false;
+  ticker.addEventListener('mouseenter', () => { paused = true; });
+  ticker.addEventListener('mouseleave', () => { paused = false; });
+  ticker.addEventListener('focusin', () => { paused = true; });
+  ticker.addEventListener('focusout', () => { paused = false; });
+  if (!reduceMotion) setInterval(() => {
+    if (paused || document.hidden) return;
+    const prev = items[cur];
+    cur = (cur + 1) % items.length;
+    const next = items[cur];
+    prev.className = 'off';
+    prev.tabIndex = -1;
+    next.className = '';
+    void next.offsetWidth; // reset to the "below" position before sliding in
+    next.className = 'on';
+    next.tabIndex = 0;
+    setTimeout(() => { if (prev !== items[cur]) prev.className = ''; }, 700);
+  }, 4500);
+}
+
+// ------------------------------------------------------------
+// Diagonal stripe accents in the hero bands
+// ------------------------------------------------------------
+document.querySelectorAll('.hero, .page-hero').forEach((h) => {
+  const st = document.createElement('div');
+  st.className = 'stripes';
+  st.setAttribute('aria-hidden', 'true');
+  st.innerHTML = '<i></i><i></i><i></i>';
+  h.prepend(st);
+});
+
+// ------------------------------------------------------------
+// Home headline rises word by word
+// ------------------------------------------------------------
+const heroH1 = document.querySelector('.hero h1');
+if (heroH1 && !reduceMotion) {
+  let w = 0;
+  const wrapWords = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const outer = document.createElement('span');
+          outer.className = 'w';
+          const inner = document.createElement('span');
+          inner.style.setProperty('--w', w++);
+          inner.textContent = part;
+          outer.appendChild(inner);
+          frag.appendChild(outer);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) {
+        wrapWords(n);
+      }
+    });
+  };
+  heroH1.setAttribute('aria-label', heroH1.textContent.replace(/\s+/g, ' ').trim());
+  wrapWords(heroH1);
+  heroH1.classList.add('split');
+}
+
+// ------------------------------------------------------------
+// Match centre: Men's / Women's tabs with a sliding highlight
+// ------------------------------------------------------------
+document.querySelectorAll('[data-tabs]').forEach((box) => {
+  const tabsEl = box.querySelector('[role="tablist"]');
+  const tabEls = [...box.querySelectorAll('[role="tab"]')];
+  const ink = box.querySelector('.mc-tab-ink');
+  const moveInk = (t) => {
+    if (!ink) return;
+    ink.style.width = t.offsetWidth + 'px';
+    ink.style.transform = `translateX(${t.offsetLeft}px)`;
+  };
+  const select = (t, focus) => {
+    tabEls.forEach((x) => {
+      const on = x === t;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls'));
+      p.hidden = !on;
+      p.classList.toggle('active', on);
+    });
+    moveInk(t);
+    if (focus) t.focus();
+  };
+  tabEls.forEach((t) => t.addEventListener('click', () => select(t)));
+  tabsEl.addEventListener('keydown', (e) => {
+    const i = tabEls.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === 'ArrowRight') select(tabEls[(i + 1) % tabEls.length], true);
+    if (e.key === 'ArrowLeft') select(tabEls[(i - 1 + tabEls.length) % tabEls.length], true);
+  });
+  const first = tabEls.find((t) => t.classList.contains('active')) || tabEls[0];
+  select(first);
+  window.addEventListener('resize', () => moveInk(box.querySelector('[role="tab"].active')));
+  document.fonts && document.fonts.ready.then(() => moveInk(box.querySelector('[role="tab"].active')));
+});
+
+// ------------------------------------------------------------
+// Countdowns — any [data-countdown="2027-01-16T10:00:00+02:00"]
+// Shows "--" until a date is filled in.
+// ------------------------------------------------------------
+const countdowns = [...document.querySelectorAll('[data-countdown]')];
+function renderCountdowns() {
+  countdowns.forEach((el) => {
+    const when = Date.parse(el.dataset.countdown || '');
+    const note = el.querySelector('.mc-note');
+    let parts = { d: '--', h: '--', m: '--', s: '--' };
+    if (!isNaN(when)) {
+      const diff = Math.max(0, when - Date.now());
+      const sec = Math.floor(diff / 1000);
+      parts = {
+        d: String(Math.floor(sec / 86400)),
+        h: String(Math.floor(sec / 3600) % 24).padStart(2, '0'),
+        m: String(Math.floor(sec / 60) % 60).padStart(2, '0'),
+        s: String(sec % 60).padStart(2, '0'),
+      };
+      if (note) note.textContent = diff > 0 ? 'Until the first ball.' : 'Match day — follow it live on the Match Hub.';
+    }
+    el.querySelectorAll('[data-unit]').forEach((b) => {
+      const v = parts[b.dataset.unit];
+      if (b.textContent !== v) {
+        b.textContent = v;
+        if (!reduceMotion && v !== '--') { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); }
+      }
+    });
+  });
+}
+if (countdowns.length) { renderCountdowns(); setInterval(renderCountdowns, 1000); }
+
+// ------------------------------------------------------------
+// Horizontal rails: arrow buttons, drag to scroll, button states
+// ------------------------------------------------------------
+document.querySelectorAll('.rail').forEach((rail) => {
+  const id = '#' + rail.id;
+  const prev = document.querySelector(`[data-rail-prev="${id}"]`);
+  const next = document.querySelector(`[data-rail-next="${id}"]`);
+  const step = () => {
+    const card = [...rail.children].find((c) => c.offsetParent);
+    return card ? card.offsetWidth + 18 : rail.clientWidth * 0.8;
+  };
+  const sync = () => {
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    if (prev) prev.disabled = rail.scrollLeft <= 2;
+    if (next) next.disabled = rail.scrollLeft >= max;
+  };
+  const by = (dir) => rail.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+  prev?.addEventListener('click', () => by(-1));
+  next?.addEventListener('click', () => by(1));
+  rail.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  rail.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); by(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); }
+  });
+  // Mouse drag (touch already scrolls natively)
+  let down = false, x0 = 0, s0 = 0, moved = false;
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    down = true; moved = false; x0 = e.clientX; s0 = rail.scrollLeft;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 4) { moved = true; rail.classList.add('dragging'); }
+    rail.scrollLeft = s0 - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!down) return;
+    down = false;
+    rail.classList.remove('dragging');
+    if (moved) by(0); // let snapping settle
+  });
+  sync();
+});
+
+// ------------------------------------------------------------
+// Footer social icons
+// ------------------------------------------------------------
+const footBrand = document.querySelector('.footer-grid > div:first-child');
+if (footBrand) {
+  const so = document.createElement('div');
+  so.className = 'socials';
+  const ig = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>';
+  const mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>';
+  so.innerHTML =
+    `<a href="https://instagram.com/uctcricket_club" target="_blank" rel="noopener" aria-label="Men's Instagram">${ig}</a>` +
+    `<a href="https://instagram.com/uctcricket_ladies" target="_blank" rel="noopener" aria-label="Women's Instagram">${ig}</a>` +
+    `<a href="mailto:cricket@uct.ac.za" aria-label="Email the club">${mail}</a>`;
+  footBrand.appendChild(so);
+}
+
 // ------------------------------------------------------------
 // Reveal on scroll — tags common blocks automatically and staggers
 // siblings so grids "deal in" one card after another.
@@ -151,7 +384,8 @@ const REVEAL = [
   '.partner-card', '.timeline-item', '.stat', '.fact', '.carousel',
   '.booking-form', '.register-banner', '.matchhub-cta', '.honours-table',
   '.logo-tile', '.img-placeholder', '.venue-map', '.live-banner', '.partner-cta',
-  '.cta-band .container', '.notice',
+  '.cta-band .container', '.notice', '.rail', '.photo-card',
+  '.promo-band .container',
 ].join(',');
 const revealEls = [...document.querySelectorAll(REVEAL)].filter((el) => !el.closest('.modal, .page-hero, .hero'));
 revealEls.forEach((el) => el.classList.add('fade-up'));
@@ -251,6 +485,8 @@ document.querySelectorAll('[data-filter-for]').forEach((group) => {
       }
     });
     empty.hidden = shown > 0;
+    if (grid.classList.contains('rail')) grid.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    grid.dispatchEvent(new Event('scroll'));
   });
   group.querySelectorAll('.pill-tab').forEach((t) => t.setAttribute('aria-pressed', String(t.classList.contains('active'))));
 });
