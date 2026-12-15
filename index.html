@@ -54,6 +54,7 @@
         <a href="players.html" class="btn btn-ghost">Meet the Squad</a>
       </div>
     </div>
+    <a href="#fixtures" class="scroll-cue" aria-label="Scroll to fixtures"></a>
   </section>
 
   <!-- ============ NEXT MATCH ============ -->
@@ -82,8 +83,15 @@
         <p>Sample fixtures shown below — dates, opponents and venues will be confirmed when the WP Cricket Association releases the season schedule.</p>
       </div>
 
-      <div class="fixture-list">
-        <article class="fixture fade-up">
+      <div class="pill-tabs filter-bar" data-filter-for="#fixtureList" role="group" aria-label="Filter fixtures">
+        <button class="pill-tab active" data-filter="all">All</button>
+        <button class="pill-tab" data-filter="mens">Men's</button>
+        <button class="pill-tab" data-filter="womens">Women's</button>
+        <button class="pill-tab" data-filter="varsity">Varsity</button>
+      </div>
+
+      <div class="fixture-list" id="fixtureList">
+        <article class="fixture" data-team="mens">
           <div class="fixture-date"><div class="day">10</div><div class="month">Oct 2026</div></div>
           <div class="fixture-detail">
             <div class="comp">WP Club Cricket · Men's Team</div>
@@ -93,7 +101,7 @@
           <span class="fixture-tag">Home</span>
         </article>
 
-        <article class="fixture fade-up">
+        <article class="fixture" data-team="womens">
           <div class="fixture-date"><div class="day">17</div><div class="month">Oct 2026</div></div>
           <div class="fixture-detail">
             <div class="comp">WP Club Cricket · Women's Team</div>
@@ -103,7 +111,7 @@
           <span class="fixture-tag away">Away</span>
         </article>
 
-        <article class="fixture fade-up">
+        <article class="fixture" data-team="womens">
           <div class="fixture-date"><div class="day">24</div><div class="month">Oct 2026</div></div>
           <div class="fixture-detail">
             <div class="comp">WP Club Cricket · Women's Team</div>
@@ -113,7 +121,7 @@
           <span class="fixture-tag">Home</span>
         </article>
 
-        <article class="fixture fade-up">
+        <article class="fixture" data-team="mens">
           <div class="fixture-date"><div class="day">31</div><div class="month">Oct 2026</div></div>
           <div class="fixture-detail">
             <div class="comp">WP Club Cricket · Men's Team</div>
@@ -123,7 +131,7 @@
           <span class="fixture-tag away">Away</span>
         </article>
 
-        <article class="fixture fade-up">
+        <article class="fixture" data-team="varsity">
           <div class="fixture-date"><div class="day">07</div><div class="month">Nov 2026</div></div>
           <div class="fixture-detail">
             <div class="comp">Varsity Cricket</div>
