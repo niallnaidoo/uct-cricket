@@ -212,12 +212,12 @@ document.querySelectorAll('.hero, .page-hero, .matchhub-cta, .register-banner, .
 });
 
 // ------------------------------------------------------------
-// Home headline rises word by word
+// Headlines rise word by word: the home headline on load, page titles
+// on load, and section headings as they scroll into view.
 // ------------------------------------------------------------
-const heroH1 = document.querySelector('.hero h1');
-if (heroH1 && !reduceMotion) {
+function splitWords(el) {
   let w = 0;
-  const wrapWords = (node) => {
+  const wrap = (node) => {
     [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
@@ -233,14 +233,50 @@ if (heroH1 && !reduceMotion) {
           frag.appendChild(outer);
         });
         n.replaceWith(frag);
-      } else if (n.nodeType === 1) {
-        wrapWords(n);
+      } else if (n.nodeType === 1 && !n.id) {
+        wrap(n); // elements with an id are filled in by other scripts: leave them
       }
     });
   };
-  heroH1.setAttribute('aria-label', heroH1.textContent.replace(/\s+/g, ' ').trim());
-  wrapWords(heroH1);
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  wrap(el);
+}
+const heroH1 = document.querySelector('.hero h1');
+if (heroH1 && !reduceMotion) {
+  splitWords(heroH1);
   heroH1.classList.add('split');
+}
+if (!reduceMotion) {
+  const headIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      headIO.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.page-hero h1, .section-head h2, .cta-band h2, .promo-band h2, .matchhub-cta h2, .register-banner h2')
+    .forEach((h) => {
+      if (h.closest('.modal')) return;
+      splitWords(h);
+      h.classList.add('split-in');
+      headIO.observe(h);
+    });
+
+  // Large outlined page name drifting behind each page title
+  document.querySelectorAll('.page-hero').forEach((hero) => {
+    const h1 = hero.querySelector('h1');
+    if (!h1) return;
+    const g = document.createElement('span');
+    g.className = 'ghost';
+    g.setAttribute('aria-hidden', 'true');
+    g.textContent = h1.getAttribute('aria-label') || h1.textContent;
+    hero.prepend(g);
+  });
+
+  // --sy = scroll position, for gentle parallax in CSS
+  let syTick = false;
+  const setSy = () => { document.documentElement.style.setProperty('--sy', Math.min(window.scrollY, 1200).toFixed(0)); syTick = false; };
+  window.addEventListener('scroll', () => { if (!syTick) { syTick = true; requestAnimationFrame(setSy); } }, { passive: true });
 }
 
 // ------------------------------------------------------------
