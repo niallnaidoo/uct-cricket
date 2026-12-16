@@ -7,7 +7,7 @@
   <meta name="description" content="The alumni network of the UCT Cricket Club.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800;1,900&family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,6 +40,7 @@
   </header>
 
   <section class="page-hero">
+    <img class="page-hero-img" src="Photos/web/462A0063.jpg" alt="" style="object-position:50% 25%">
     <div class="container">
       <span class="eyebrow">Once a UCT Cricketer, Always a UCT Cricketer</span>
       <h1>Alumni</h1>
@@ -56,7 +57,7 @@
   </div>
 
   <!-- ============ ALUMNI BOARD ============ -->
-  <section id="board">
+  <section id="board" data-subnav="Alumni Board">
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">Governance</span>
@@ -85,7 +86,7 @@
   </section>
 
   <!-- ============ NATIONAL & PROVINCIAL PLAYERS & COACHES ============ -->
-  <section class="alt" id="honours">
+  <section class="alt" id="honours" data-subnav="National &amp; Provincial">
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">On the Big Stage</span>
@@ -93,10 +94,10 @@
         <p>Alumni who have gone on to represent their province or country as players or coaches. Added here with each individual's permission.</p>
       </div>
       <div class="card-grid four">
-        <article class="info-card fade-up"><span class="num">National Player</span><h3>Name TBC</h3><p>Proteas / SA representative &middot; Years TBC</p></article>
-        <article class="info-card fade-up"><span class="num">Provincial Player</span><h3>Name TBC</h3><p>Franchise / provincial &middot; Years TBC</p></article>
-        <article class="info-card fade-up"><span class="num">National Coach</span><h3>Name TBC</h3><p>National coaching role &middot; Years TBC</p></article>
-        <article class="info-card fade-up"><span class="num">Provincial Coach</span><h3>Name TBC</h3><p>Provincial coaching role &middot; Years TBC</p></article>
+        <article class="info-card achievement fade-up"><span class="num">National Player</span><h3>Name TBC</h3><p>Proteas / SA representative &middot; Years TBC</p></article>
+        <article class="info-card achievement fade-up"><span class="num">Provincial Player</span><h3>Name TBC</h3><p>Franchise / provincial &middot; Years TBC</p></article>
+        <article class="info-card achievement fade-up"><span class="num">National Coach</span><h3>Name TBC</h3><p>National coaching role &middot; Years TBC</p></article>
+        <article class="info-card achievement fade-up"><span class="num">Provincial Coach</span><h3>Name TBC</h3><p>Provincial coaching role &middot; Years TBC</p></article>
       </div>
     </div>
   </section>
@@ -113,7 +114,7 @@
   </div>
 
   <!-- ============ THE ENTIRE ALUMNI (DIRECTORY) ============ -->
-  <section>
+  <section id="directory" data-subnav="All Alumni">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Everyone</span>
@@ -125,7 +126,7 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt" id="network" data-subnav="Network">
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">Stay Connected</span>

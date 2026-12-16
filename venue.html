@@ -7,7 +7,7 @@
   <meta name="description" content="The UCT Oval in Rondebosch — home ground of the UCT Cricket Club.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800;1,900&family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,6 +40,7 @@
   </header>
 
   <section class="page-hero">
+    <img class="page-hero-img" src="Photos/web/462A9887.jpg" alt="" style="object-position:50% 60%">
     <div class="container">
       <span class="eyebrow">Our Home Ground</span>
       <h1>The UCT Oval</h1>
@@ -47,7 +48,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="ground" data-subnav="The Ground">
     <div class="container venue-split">
       <div>
         <div class="section-head">
@@ -64,26 +65,26 @@
         </div>
         <a href="#book" class="btn btn-primary" style="margin-top:24px;">Enquire About Hire</a>
       </div>
-      <div class="img-placeholder wide fade-up">Main Ground Photo<br>Coming Soon</div>
+      <figure class="venue-photo"><img src="Photos/web/462A9887.jpg" alt="A match in progress at the UCT Oval" style="object-position:50% 60%"><figcaption>Match day at the Oval</figcaption></figure>
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt" id="gallery" data-subnav="Gallery">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Gallery</span>
         <h2>Around the Oval</h2>
       </div>
-      <div class="card-grid">
-        <div class="img-placeholder fade-up">Ground Photo 1</div>
-        <div class="img-placeholder fade-up">Ground Photo 2</div>
-        <div class="img-placeholder fade-up">Ground Photo 3</div>
+      <div class="gallery-grid" data-lightbox>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9910.jpg" alt="UCT players gathered on the field at the Oval" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9756.jpg" alt="A UCT batter at the crease at the Oval" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9984.jpg" alt="A UCT player on the field at the Oval" loading="lazy"></button>
       </div>
     </div>
   </section>
 
   <!-- ============ VENUE HIRE / BOOKING FORM ============ -->
-  <section id="book">
+  <section id="book" data-subnav="Book the Venue">
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">Venue Hire</span>
@@ -161,7 +162,7 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt" id="directions" data-subnav="Getting Here">
     <div class="container venue-split">
       <iframe class="venue-map fade-up" src="https://www.google.com/maps?q=UCT%20Oval%2C%20Rondebosch%2C%20Cape%20Town&output=embed" title="Map to the UCT Oval, Rondebosch" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div>

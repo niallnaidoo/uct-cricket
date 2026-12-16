@@ -7,7 +7,7 @@
   <meta name="description" content="Meet the players of the UCT Cricket Club across all squads.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800;1,900&family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,6 +40,7 @@
   </header>
 
   <section class="page-hero">
+    <img class="page-hero-img" src="Photos/web/462A0037.jpg" alt="" style="object-position:50% 30%">
     <div class="container">
       <span class="eyebrow">The Squad</span>
       <h1>Our Players</h1>
@@ -47,14 +48,14 @@
     </div>
   </section>
 
-  <section>
+  <section id="squad" data-subnav="Squad">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Season 2026/27</span>
         <h2>Squad Lists</h2>
         <p>Player names, photos and profiles will be added once squads are finalised. Use the filters to browse by team.</p>
       </div>
-                  <div class="pill-tabs" id="teamTabs">
+      <div class="pill-tabs" id="teamTabs" data-filter-for="#playerGrid" role="group" aria-label="Filter players">
         <button class="pill-tab active" data-filter="all">All Players</button>
         <button class="pill-tab" data-filter="mens">Men's</button>
         <button class="pill-tab" data-filter="womens">Women's</button>
@@ -173,39 +174,38 @@
   </section>
 
   <!-- ============ SEASON GALLERY ============ -->
-  <section class="alt" id="gallery">
+  <section class="alt" id="gallery" data-subnav="Gallery">
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">In Pictures</span>
         <h2>From the Season</h2>
-        <p>Photos from the 2025/26 season — matches, teams and moments at the UCT Oval.</p>
+        <p>Photos from the 2025/26 season — matches, teams and moments at the UCT Oval. Swipe or drag through, and select a photo to see it full size.</p>
       </div>
-      <div class="carousel" data-carousel data-autoplay="5000">
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-          <div class="carousel-slide"><img src="Photos/web/462A0018.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0020.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0024.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0028.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0037.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0054.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0063.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0109.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A0127.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9756.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9758.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9788.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9797.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9887.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9910.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9944.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9967.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          <div class="carousel-slide"><img src="Photos/web/462A9984.jpg" alt="UCT Cricket, 2025/26 season"></div>
-          </div>
+      <div class="rail-head">
+        <div class="rail-controls">
+          <button class="rail-btn" data-rail-prev="#seasonPhotos" aria-label="Previous photos">←</button>
+          <button class="rail-btn" data-rail-next="#seasonPhotos" aria-label="Next photos">→</button>
         </div>
-        <button class="carousel-btn prev" aria-label="Previous photo">&#8249;</button>
-        <button class="carousel-btn next" aria-label="Next photo">&#8250;</button>
-        <div class="carousel-dots"></div>
+      </div>
+      <div class="rail photos" id="seasonPhotos" tabindex="0" aria-label="Season photos — select one to enlarge" data-lightbox>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0018.jpg" alt="UCT Cricket, 2025/26 season, photo 1" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0020.jpg" alt="UCT Cricket, 2025/26 season, photo 2" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0024.jpg" alt="UCT Cricket, 2025/26 season, photo 3" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0028.jpg" alt="UCT Cricket, 2025/26 season, photo 4" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0037.jpg" alt="UCT Cricket, 2025/26 season, photo 5" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0054.jpg" alt="UCT Cricket, 2025/26 season, photo 6" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0063.jpg" alt="UCT Cricket, 2025/26 season, photo 7" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0109.jpg" alt="UCT Cricket, 2025/26 season, photo 8" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A0127.jpg" alt="UCT Cricket, 2025/26 season, photo 9" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9756.jpg" alt="UCT Cricket, 2025/26 season, photo 10" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9758.jpg" alt="UCT Cricket, 2025/26 season, photo 11" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9788.jpg" alt="UCT Cricket, 2025/26 season, photo 12" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9797.jpg" alt="UCT Cricket, 2025/26 season, photo 13" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9887.jpg" alt="UCT Cricket, 2025/26 season, photo 14" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9910.jpg" alt="UCT Cricket, 2025/26 season, photo 15" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9944.jpg" alt="UCT Cricket, 2025/26 season, photo 16" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9967.jpg" alt="UCT Cricket, 2025/26 season, photo 17" loading="lazy"></button>
+        <button type="button" class="photo-tile"><img src="Photos/web/462A9984.jpg" alt="UCT Cricket, 2025/26 season, photo 18" loading="lazy"></button>
       </div>
     </div>
   </section>

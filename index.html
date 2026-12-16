@@ -7,7 +7,7 @@
   <meta name="description" content="The official home of the University of Cape Town Cricket Club. Fixtures, results, players and club news.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800;1,900&family=DM+Sans:opsz,wght@9..40,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -54,83 +54,170 @@
         <a href="players.html" class="btn btn-ghost">Meet the Squad</a>
       </div>
     </div>
+    <a href="#fixtures" class="scroll-cue" aria-label="Scroll to fixtures"></a>
   </section>
 
-  <!-- ============ NEXT MATCH ============ -->
-  <div class="container next-match-wrap">
-    <div class="next-match">
-      <div class="next-match-label">Next<br>Match</div>
-      <div class="next-match-teams">
-        <span class="team"><span class="team-badge">UCT</span>UCT Men's Team</span>
-        <span class="vs">vs</span>
-        <span class="team"><span class="team-badge">OPP</span>Opponent TBC</span>
+  <!-- ============ MATCH CENTRE (tabs + countdown) ============ -->
+  <div class="container mc-wrap">
+    <div class="mc" data-tabs>
+      <div class="mc-head">
+        <span class="mc-label"><span class="live-dot"></span>Match Centre</span>
+        <div class="mc-tabs" role="tablist" aria-label="Choose a team">
+          <button class="mc-tab active" role="tab" aria-selected="true" aria-controls="mc-mens" id="tab-mens">Men's</button>
+          <button class="mc-tab" role="tab" aria-selected="false" aria-controls="mc-womens" id="tab-womens">Women's</button>
+          <span class="mc-tab-ink" aria-hidden="true"></span>
+        </div>
+        <a href="live.html" class="mc-more">Match Hub <span aria-hidden="true">→</span></a>
       </div>
-      <div class="next-match-meta">
-        <strong>Saturday · Date TBC</strong>
-        The UCT Oval, Rondebosch<br>
-        WP Club Cricket · Fixture to be confirmed
+
+      <!-- To start a countdown, set data-countdown to the start time,
+           e.g. data-countdown="2027-01-16T10:00:00+02:00" -->
+      <div class="mc-panel active" role="tabpanel" id="mc-mens" aria-labelledby="tab-mens" data-countdown="">
+        <div class="mc-match">
+          <div class="mc-team"><span class="mc-badge home">UCT</span><span>UCT Men</span></div>
+          <div class="mc-vs"><span>VS</span><small>Next match</small></div>
+          <div class="mc-team"><span class="mc-badge">OPP</span><span>Opponent TBC</span></div>
+        </div>
+        <div class="mc-info">
+          <div class="mc-meta">
+            <strong>WP Club Cricket</strong>
+            <span>The UCT Oval, Rondebosch</span>
+            <span>Saturday · Date TBC</span>
+          </div>
+          <div class="countdown" aria-label="Countdown to the match">
+            <div class="cd"><b data-unit="d">--</b><span>Days</span></div>
+            <div class="cd"><b data-unit="h">--</b><span>Hours</span></div>
+            <div class="cd"><b data-unit="m">--</b><span>Mins</span></div>
+            <div class="cd"><b data-unit="s">--</b><span>Secs</span></div>
+          </div>
+        </div>
+        <p class="mc-note">Countdown starts once the fixture date is confirmed.</p>
+      </div>
+
+      <div class="mc-panel" role="tabpanel" id="mc-womens" aria-labelledby="tab-womens" data-countdown="" hidden>
+        <div class="mc-match">
+          <div class="mc-team"><span class="mc-badge home">UCT</span><span>UCT Women</span></div>
+          <div class="mc-vs"><span>VS</span><small>Next match</small></div>
+          <div class="mc-team"><span class="mc-badge">OPP</span><span>Opponent TBC</span></div>
+        </div>
+        <div class="mc-info">
+          <div class="mc-meta">
+            <strong>WP Club Cricket</strong>
+            <span>Venue TBC</span>
+            <span>Saturday · Date TBC</span>
+          </div>
+          <div class="countdown" aria-label="Countdown to the match">
+            <div class="cd"><b data-unit="d">--</b><span>Days</span></div>
+            <div class="cd"><b data-unit="h">--</b><span>Hours</span></div>
+            <div class="cd"><b data-unit="m">--</b><span>Mins</span></div>
+            <div class="cd"><b data-unit="s">--</b><span>Secs</span></div>
+          </div>
+        </div>
+        <p class="mc-note">Countdown starts once the fixture date is confirmed.</p>
       </div>
     </div>
   </div>
 
-  <!-- ============ FIXTURES ============ -->
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>UCT Cricket</span><i>✦</i><span>Est. 1874</span><i>✦</i><span>The UCT Oval</span><i>✦</i><span>WP Club Cricket</span><i>✦</i><span>Varsity Cricket</span><i>✦</i><span>Men's &amp; Women's</span><i>✦</i>
+      <span>UCT Cricket</span><i>✦</i><span>Est. 1874</span><i>✦</i><span>The UCT Oval</span><i>✦</i><span>WP Club Cricket</span><i>✦</i><span>Varsity Cricket</span><i>✦</i><span>Men's &amp; Women's</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ============ FIXTURES RAIL ============ -->
   <section id="fixtures">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Season 2026/27</span>
-        <h2>Upcoming Fixtures</h2>
-        <p>Sample fixtures shown below — dates, opponents and venues will be confirmed when the WP Cricket Association releases the season schedule.</p>
+      <div class="section-head row">
+        <div>
+          <span class="eyebrow">Season 2026/27</span>
+          <h2>Up Next</h2>
+          <p>Sample fixtures — dates, opponents and venues will be confirmed when the WP Cricket Association releases the season schedule.</p>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" data-rail-prev="#fixtureList" aria-label="Previous fixtures">←</button>
+          <button class="rail-btn" data-rail-next="#fixtureList" aria-label="Next fixtures">→</button>
+        </div>
       </div>
 
-      <div class="fixture-list">
-        <article class="fixture fade-up">
-          <div class="fixture-date"><div class="day">10</div><div class="month">Oct 2026</div></div>
-          <div class="fixture-detail">
-            <div class="comp">WP Club Cricket · Men's Team</div>
-            <div class="matchup">UCT vs Opponent TBC</div>
-            <div class="venue-note">The UCT Oval, Rondebosch · 10:00</div>
-          </div>
-          <span class="fixture-tag">Home</span>
-        </article>
+      <div class="pill-tabs filter-bar" data-filter-for="#fixtureList" role="group" aria-label="Filter fixtures">
+        <button class="pill-tab active" data-filter="all">All</button>
+        <button class="pill-tab" data-filter="mens">Men's</button>
+        <button class="pill-tab" data-filter="womens">Women's</button>
+        <button class="pill-tab" data-filter="varsity">Varsity</button>
+      </div>
 
-        <article class="fixture fade-up">
-          <div class="fixture-date"><div class="day">17</div><div class="month">Oct 2026</div></div>
-          <div class="fixture-detail">
-            <div class="comp">WP Club Cricket · Women's Team</div>
-            <div class="matchup">Opponent TBC vs UCT</div>
-            <div class="venue-note">Venue TBC · 10:00</div>
+      <div class="rail" id="fixtureList" tabindex="0" aria-label="Upcoming fixtures">
+        <article class="match-card" data-team="mens">
+          <div class="match-card-top">
+            <span class="match-comp">WP Club Cricket · Men's</span>
+            <span class="fixture-tag">Home</span>
           </div>
-          <span class="fixture-tag away">Away</span>
+          <div class="match-card-teams">
+            <div><span class="mc-badge home">UCT</span>UCT</div>
+            <div><span class="mc-badge">OPP</span>Opponent TBC</div>
+          </div>
+          <div class="match-card-foot">
+            <span class="match-date"><b>10</b> Oct 2026</span>
+            <span class="match-venue">The UCT Oval · 10:00</span>
+          </div>
         </article>
-
-        <article class="fixture fade-up">
-          <div class="fixture-date"><div class="day">24</div><div class="month">Oct 2026</div></div>
-          <div class="fixture-detail">
-            <div class="comp">WP Club Cricket · Women's Team</div>
-            <div class="matchup">UCT vs Opponent TBC</div>
-            <div class="venue-note">The UCT Oval, Rondebosch · 10:00</div>
+        <article class="match-card" data-team="womens">
+          <div class="match-card-top">
+            <span class="match-comp">WP Club Cricket · Women's</span>
+            <span class="fixture-tag away">Away</span>
           </div>
-          <span class="fixture-tag">Home</span>
+          <div class="match-card-teams">
+            <div><span class="mc-badge">OPP</span>Opponent TBC</div>
+            <div><span class="mc-badge home">UCT</span>UCT</div>
+          </div>
+          <div class="match-card-foot">
+            <span class="match-date"><b>17</b> Oct 2026</span>
+            <span class="match-venue">Venue TBC · 10:00</span>
+          </div>
         </article>
-
-        <article class="fixture fade-up">
-          <div class="fixture-date"><div class="day">31</div><div class="month">Oct 2026</div></div>
-          <div class="fixture-detail">
-            <div class="comp">WP Club Cricket · Men's Team</div>
-            <div class="matchup">Opponent TBC vs UCT</div>
-            <div class="venue-note">Venue TBC · 10:00</div>
+        <article class="match-card" data-team="womens">
+          <div class="match-card-top">
+            <span class="match-comp">WP Club Cricket · Women's</span>
+            <span class="fixture-tag">Home</span>
           </div>
-          <span class="fixture-tag away">Away</span>
+          <div class="match-card-teams">
+            <div><span class="mc-badge home">UCT</span>UCT</div>
+            <div><span class="mc-badge">OPP</span>Opponent TBC</div>
+          </div>
+          <div class="match-card-foot">
+            <span class="match-date"><b>24</b> Oct 2026</span>
+            <span class="match-venue">The UCT Oval · 10:00</span>
+          </div>
         </article>
-
-        <article class="fixture fade-up">
-          <div class="fixture-date"><div class="day">07</div><div class="month">Nov 2026</div></div>
-          <div class="fixture-detail">
-            <div class="comp">Varsity Cricket</div>
-            <div class="matchup">UCT vs University TBC</div>
-            <div class="venue-note">The UCT Oval, Rondebosch · Day/Night</div>
+        <article class="match-card" data-team="mens">
+          <div class="match-card-top">
+            <span class="match-comp">WP Club Cricket · Men's</span>
+            <span class="fixture-tag away">Away</span>
           </div>
-          <span class="fixture-tag">Home</span>
+          <div class="match-card-teams">
+            <div><span class="mc-badge">OPP</span>Opponent TBC</div>
+            <div><span class="mc-badge home">UCT</span>UCT</div>
+          </div>
+          <div class="match-card-foot">
+            <span class="match-date"><b>31</b> Oct 2026</span>
+            <span class="match-venue">Venue TBC · 10:00</span>
+          </div>
+        </article>
+        <article class="match-card" data-team="varsity">
+          <div class="match-card-top">
+            <span class="match-comp">Varsity Cricket</span>
+            <span class="fixture-tag">Home</span>
+          </div>
+          <div class="match-card-teams">
+            <div><span class="mc-badge home">UCT</span>UCT</div>
+            <div><span class="mc-badge">UNI</span>University TBC</div>
+          </div>
+          <div class="match-card-foot">
+            <span class="match-date"><b>07</b> Nov 2026</span>
+            <span class="match-venue">The UCT Oval · Day/Night</span>
+          </div>
         </article>
       </div>
     </div>
@@ -209,39 +296,53 @@
     </div>
   </section>
 
-  <!-- ============ EXPLORE THE CLUB ============ -->
-  <section>
+  <!-- ============ INSIDE THE CLUB (lead + stack) ============ -->
+  <section class="alt">
     <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">The Club</span>
-        <h2>Explore UCT Cricket</h2>
+      <div class="section-head row">
+        <div>
+          <span class="eyebrow">The Club</span>
+          <h2>Inside UCT Cricket</h2>
+        </div>
+        <a href="players.html" class="view-all">Meet the squad <span aria-hidden="true">→</span></a>
       </div>
-      <div class="card-grid">
-        <a href="players.html" class="info-card fade-up">
-          <span class="num">01</span>
-          <h3>Our Players</h3>
-          <p>Meet our Men's and Women's squads — the students who wear the UCT badge.</p>
+      <div class="feature-grid">
+        <a href="players.html" class="photo-card lead">
+          <img src="Photos/web/462A0037.jpg" alt="The UCT Cricket squad at the UCT Oval" loading="lazy">
+          <div class="photo-card-body">
+            <span class="tag">Squad</span>
+            <h3>Our Players</h3>
+            <p>Meet our Men's and Women's squads — the students who wear the UCT badge.</p>
+          </div>
         </a>
-        <a href="venue.html" class="info-card fade-up">
-          <span class="num">02</span>
-          <h3>The UCT Oval</h3>
-          <p>One of the most scenic grounds in the country, set against Devil's Peak in Rondebosch.</p>
+        <a href="venue.html" class="photo-card">
+          <img src="Photos/web/462A9887.jpg" alt="Cricket at the UCT Oval" loading="lazy" style="object-position:50% 60%">
+          <div class="photo-card-body"><span class="tag">Venue</span><h3>The UCT Oval</h3></div>
         </a>
-        <a href="history.html" class="info-card fade-up">
-          <span class="num">03</span>
-          <h3>Our History</h3>
-          <p>Over a century of student cricket, trophies and traditions at the University of Cape Town.</p>
+        <a href="history.html" class="photo-card">
+          <img src="Photos/web/462A0020.jpg" alt="Black and white photo of cricket at the Oval" loading="lazy">
+          <div class="photo-card-body"><span class="tag">Heritage</span><h3>Our History</h3></div>
         </a>
-        <a href="alumni.html" class="info-card fade-up">
-          <span class="num">04</span>
-          <h3>Alumni Network</h3>
-          <p>Reconnect with old teammates and support the next generation of UCT cricketers.</p>
+        <a href="alumni.html" class="photo-card">
+          <img src="Photos/web/462A0063.jpg" alt="UCT Cricket players at the Oval" loading="lazy" style="object-position:50% 25%">
+          <div class="photo-card-body"><span class="tag">Network</span><h3>Alumni</h3></div>
         </a>
-        <a href="live.html" class="info-card fade-up">
-          <span class="num">05</span>
-          <h3>Match Hub</h3>
-          <p>Live streams and ball-by-ball scores from The UCT Oval on match days.</p>
+        <a href="live.html" class="photo-card">
+          <img src="Photos/web/462A9758.jpg" alt="A UCT batter playing a shot" loading="lazy">
+          <div class="photo-card-body"><span class="tag">Live</span><h3>Match Hub</h3></div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOCIAL PROMO BAND ============ -->
+  <section class="promo-band">
+    <div class="container">
+      <h2>Follow the Action</h2>
+      <p>Team news, toss updates, stream links and match-day photos — first on our Instagram.</p>
+      <div class="promo-actions">
+        <a href="https://instagram.com/uctcricket_club" target="_blank" rel="noopener" class="btn btn-dark">Men's Instagram</a>
+        <a href="https://instagram.com/uctcricket_ladies" target="_blank" rel="noopener" class="btn btn-dark">Women's Instagram</a>
       </div>
     </div>
   </section>
